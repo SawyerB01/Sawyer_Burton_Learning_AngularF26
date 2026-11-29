@@ -42,5 +42,10 @@
 }
 <a [routerLink]="['/music', item().id]"> View Details</a>
 <a [routerLink]="['/music/edit', item().id]">Edit</a>
-<button type="button" (click)="onDelete()">Delete</button>
+
+<button type="button"
+appAppConfirm="Are you sure you want to delete this item?"
+ (confirmed)="onDelete()">
+ Delete
+</button>
 </div>

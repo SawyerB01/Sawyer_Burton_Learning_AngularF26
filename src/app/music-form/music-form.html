@@ -2,7 +2,7 @@
 
   <div>
     <label>Name</label>
-    <input formControlName="name">
+    <input #firstField formControlName="name" ... >
 
     @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
       <div>Name is required</div>
