@@ -2,10 +2,9 @@ import { Routes, ActivatedRouteSnapshot } from "@angular/router";
 import { inject } from "@angular/core";
 
 import { MusicList } from "./music-list/music-list";
-import { MusicDetail } from "./music-detail/music-detail";
-import { MusicForm } from "./music-form/music-form";
+
 import { editGuard } from "./services/edit.guard";
-import { Music } from "./services/music";
+
 
 
 export const routes: Routes = [

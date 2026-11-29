@@ -62,6 +62,11 @@ export class MusicForm implements OnInit {
     });
   }
 
+  // COMMENT
+  // I believe that this belongs in afterNextRender because it ensures that the system
+  //  is fully rendered before trying to access the input element, 
+  // saving effort for the site and wait time for the user.
+
   ngOnInit() {
     const currentId = this.id();
 

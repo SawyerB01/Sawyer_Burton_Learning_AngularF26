@@ -5,6 +5,7 @@ import {Music} from '../services/music';
 import { TitleCasePipe, UpperCasePipe, SlicePipe } from '@angular/common';
 import { TruncatePipe } from '../pipes/truncate-pipe';
 import { GenreTypePipe } from '../pipes/genre-type-pipe';
+import { Highlights } from '../directives/highlights';
 
 export interface ContentEvent {
   id: string;
@@ -18,7 +19,8 @@ export interface ContentEvent {
       UpperCasePipe,
        SlicePipe, 
        TruncatePipe,
-        GenreTypePipe
+        GenreTypePipe,
+        Highlights
       ],
   selector: 'app-music-list-item',
   styleUrl: './music-list-item.css',
