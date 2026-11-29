@@ -14,6 +14,12 @@
   <p>
     <a [routerLink]="['/music/edit', item.id]">Edit</a>
   </p>
+
+  <button type = "button" (click)="toggleSaved()">
+    {{ savedService.saved().includes(item!.id) ? 'Unsave' : 'Save' }}
+  </button>
+
+
 } @else {
   <p>Item not found</p>
 }

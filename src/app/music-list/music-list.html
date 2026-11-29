@@ -3,6 +3,8 @@
 <P> class="data-source"
   Data source (https://de1.api.radio-browser.info): {{musicService.apiBaseUrl }}
 </P>
+<a routerLink="/music/saved">Saved Stations</a>
+
 @if (musicService.isLoading()) {
   <p>Loading Stations...</p>
 } @else if (musicService.error()) {

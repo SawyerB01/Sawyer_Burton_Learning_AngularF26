@@ -4,9 +4,10 @@ import { ContentEvent } from '../music-list-item/music-list-item';
 import { Music } from '../services/music'; 
 import { APP_CONFIG } from '../../models/app-config';
 import { TitleCasePipe, UpperCasePipe, SlicePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [MusicListItem, TitleCasePipe, UpperCasePipe, SlicePipe],
+  imports: [MusicListItem, TitleCasePipe, UpperCasePipe, SlicePipe, RouterLink],
   selector: 'app-music-list',
   styleUrl: './music-list.css',
   templateUrl: './music-list.html',

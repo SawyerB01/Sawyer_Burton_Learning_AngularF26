@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { musicGlossary } from '../../models/File_01';
 import { OnInit, OnDestroy,  } from '@angular/core';
 import { Highlights } from '../directives/highlights';
+import { Saved } from '../services/saved';
 
 @Component({
   selector: 'app-music-detail',
@@ -19,6 +20,13 @@ export class MusicDetail implements OnInit, OnDestroy {
 
 private musicService = inject(Music);
 private openedAt = 0;
+savedService = inject(Saved);
+
+isCurrentlySaved = computed(() => {
+  const current = this.item;
+  if(!current) return false;
+  return this.savedService.saved().includes(current.id);
+});
 
   id = input.required<string>();
   item: musicGlossary | undefined;
@@ -38,5 +46,13 @@ private openedAt = 0;
     console.log(`[lifecycle] closed: ${this.item?.name ?? 'Unknown'} after ${duration} seconds`);
   }
 
-
+  isSaved(): boolean {
+    return this.item ? this.savedService.saved().includes(this.item.id) : false;
+  }
+  toggleSaved() {
+    if (this.item) {
+      console.log('Toggling', this.item.id);
+      this.savedService.toggle(this.item.id);
+    }
+  }
 }

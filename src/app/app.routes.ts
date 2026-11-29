@@ -23,9 +23,15 @@ export const routes: Routes = [
         loadComponent: () => import('./music-form/music-form').then(m => m.MusicForm),
         canActivate: [editGuard]
     },
+
+ {
+  path: 'music/saved',
+  loadComponent: () => import('./music-saved/music-saved').then(m => m.MusicSaved)
+},    
     {
 path: 'music/:id',
         loadComponent: () => import('./music-detail/music-detail').then(m => m.MusicDetail)
     },
     { path: '', redirectTo: 'music', pathMatch: 'full'},
+
 ];
