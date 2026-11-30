@@ -14,7 +14,9 @@
   <p class="error"> {{ musicService.error() }}</p>
 } @else {
   @for (item of musicService.music(); track item.id) {
-  <app-music-list-item [item]="item" />
+  <app-music-list-item 
+  [item]="item"
+  [highlightColor]="'#e0f7fa'" />
 }@empty {
   <p>No music entries found.</p>
 }

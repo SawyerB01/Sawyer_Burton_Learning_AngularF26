@@ -21,12 +21,18 @@ export interface ContentEvent {
        SlicePipe, 
        TruncatePipe,
         GenreTypePipe,
-        Highlights,
         AppConfirm
       ],
   selector: 'app-music-list-item',
   styleUrl: './music-list-item.css',
   templateUrl: './music-list-item.html',
+
+hostDirectives: [
+  {
+    directive: Highlights,
+    inputs: ['appHighlight: highlightColor']
+  }
+],
 })
 
 export class MusicListItem {
