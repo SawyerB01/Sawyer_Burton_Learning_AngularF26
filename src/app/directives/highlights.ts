@@ -9,7 +9,7 @@ import { Directive, input, signal, computed } from '@angular/core';
   }
 })
 export class Highlights {
-  color = input('lightblue', {alias: 'appHighlight'});
+  color = input('#8B008B', {alias: 'appHighlight'});
   private isHovered = signal(false);
 
   backgroundColor = computed(() => this.isHovered() ? this.color() : 'transparent');

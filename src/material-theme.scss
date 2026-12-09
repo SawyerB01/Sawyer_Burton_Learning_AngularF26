@@ -1,0 +1,64 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+// ↓↓↓ paste the entire $palettes map from the theme-colors file here ↓↓↓
+$palettes: (
+primary: (
+    0: #000000,
+    10: #35003f,
+    20: #570066,
+    25: #69007a,
+    30: #7b008f,
+    35: #8c10a1,
+    40: #9a25ae,
+    50: #b744ca,
+    60: #d560e6,
+    70: #f07eff,
+    80: #f9abff,
+    90: #ffd6fe,
+    95: #ffebfb,
+    98: #fff7fa,
+    99: #fffbff,
+    100: #ffffff,
+  ),
+  tertiary: (
+    0: #000000,
+    10: #1b1c1c,
+    20: #303030,
+    25: #3c3b3b,
+    30: #474746,
+    35: #535252,
+    40: #5f5e5e,
+    50: #787776,
+    60: #929090,
+    70: #adabaa,
+    80: #c8c6c5,
+    90: #e5e2e1,
+    95: #f3f0ef,
+    98: #fcf9f8,
+    99: #fffbfb,
+    100: #ffffff,
+  )
+);
+
+html {
+  height: 100%;
+  color-scheme: light dark;
+
+  @include mat.theme((
+    color: (
+      primary: map.get($palettes, primary),
+      tertiary: map.get($palettes, tertiary),
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}

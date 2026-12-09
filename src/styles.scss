@@ -1,0 +1,75 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+$primary-palette: (
+  0: #ffd6fe,
+  10: #35003f,
+  20: #570066,
+  25: #69007a,
+  30: #7b008f,
+  35: #503e54,
+  40: #2a112e,
+  50: #a790ab,
+  60: #d560e6,
+  70: #4a394d,
+  80: #f9abff,
+  90: #ffd6fe,
+  95: #ffebfb,
+  98: #fff7fa,
+  99: #fffbff,
+  100: #ffffff,
+);
+
+$tertiary-palette: (
+  0: #ffd6fe,
+  10: #e8bbcb,
+  20: #a8919b,
+  25: #c883a1,
+  30: #8f003f,
+  35: #a5004a,
+  40: #d2769d,
+  50: #fa94b8,
+  60: #fe4d86,
+  70: #ff85a4,
+  80: #ffb1c2,
+  90: #ffd9df,
+  95: #ffecee,
+  98: #fff8f8,
+  99: #fffbff,
+  100: #ffffff,
+);
+
+html {
+  color-scheme: light dark;
+
+  @include mat.theme((
+    color: (
+      primary: $primary-palette,
+      tertiary: $tertiary-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  background-color: var(--mat-sys-primary-container);
+  color: white;
+  font: var(--mat-sys-on-primary-container);
+  margin: 0;
+}
+
+.music-card {
+  background-color: var(--mat-sys-surface-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.description {
+  background-color: var(--mat-sys-surface-container-high);
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
