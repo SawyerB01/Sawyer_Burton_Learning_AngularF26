@@ -9,6 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 export function noWhiteSpaceValidator(control: AbstractControl): ValidationErrors | null {
@@ -37,7 +38,8 @@ export function yearNotInFuture(group: AbstractControl): ValidationErrors | null
   MatFormFieldModule,
   MatInputModule,
   MatSelectModule,
-  MatButtonModule
+  MatButtonModule,
+  
   ],
   templateUrl: './music-form.html',
   styleUrl: './music-form.css'
@@ -46,6 +48,7 @@ export class MusicForm implements OnInit {
   private fb = inject(FormBuilder);
   private musicService = inject(Music);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   id = input<string | undefined>();
 
@@ -117,6 +120,8 @@ onSubmit() {
 
     this.musicService.updateMusic(updated);
     this.router.navigate(['/music', currentId]);
+    this.snackBar.open('Item saved', 'OK', { duration: 2500 });
+
   } else {
     // ADD MODE
     const newItem: musicGlossary = {
@@ -126,12 +131,13 @@ onSubmit() {
       year: value.year!,
       dateReleased: value.dateReleased!,
       description: value.description || undefined,
-      img: value.img || ''
+      img: value.img || '',
     };
 
     this.musicService.addMusic(newItem);
     this.form.reset({ category: 'pop', year: 2024 });
     this.router.navigate(['/music']);
+      this.snackBar.open('Item saved', 'OK', { duration: 2500 });
   }
 }
 

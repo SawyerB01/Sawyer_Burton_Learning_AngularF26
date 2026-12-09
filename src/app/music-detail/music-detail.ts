@@ -6,12 +6,14 @@ import { musicGlossary } from '../../models/File_01';
 import { OnInit, OnDestroy,  } from '@angular/core';
 import { Highlights } from '../directives/highlights';
 import { Saved } from '../services/saved';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-music-detail',
   standalone: true,
   imports: [RouterLink,
-    Highlights
+    Highlights,
+    MatSnackBar
   ],
   templateUrl: './music-detail.html',
   styleUrl: './music-detail.css'
@@ -21,6 +23,7 @@ export class MusicDetail implements OnInit, OnDestroy {
 private musicService = inject(Music);
 private openedAt = 0;
 savedService = inject(Saved);
+private snackBar = inject(MatSnackBar);
 
 isCurrentlySaved = computed(() => {
   const current = this.item;
@@ -53,6 +56,7 @@ isCurrentlySaved = computed(() => {
     if (this.item) {
       console.log('Toggling', this.item.id);
       this.savedService.toggle(this.item.id);
+      this.snackBar.open('Item saved', 'OK', { duration: 2500 });
     }
   }
 }

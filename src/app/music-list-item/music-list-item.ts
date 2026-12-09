@@ -11,6 +11,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 export interface ContentEvent {
   id: string;
@@ -29,7 +30,8 @@ export interface ContentEvent {
     MatCardModule,
     MatButtonModule,
     MatIconModule,
-    MatChipsModule
+    MatChipsModule,
+  
       ],
   selector: 'app-music-list-item',
   styleUrl: './music-list-item.css',
@@ -50,6 +52,8 @@ export class MusicListItem {
 
  private musicService = inject(Music);
 
+ private snackBar = inject(MatSnackBar);
+
 onItemClick() {
   this.itemClicked.emit({
     id: this.item().id,
@@ -60,5 +64,6 @@ onItemClick() {
 onDelete() {
   console.log('Deleting item with id:', this.item().id);
   this.musicService.removeMusic(this.item().id);
+  this.snackBar.open('Station deleted', 'Close', { duration: 3000 });
 }
 }
