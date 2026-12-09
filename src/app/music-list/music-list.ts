@@ -6,9 +6,10 @@ import { APP_CONFIG } from '../../models/app-config';
 import { TitleCasePipe, UpperCasePipe, SlicePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Saved } from '../services/saved';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
-  imports: [MusicListItem, TitleCasePipe, UpperCasePipe, SlicePipe, RouterLink],
+  imports: [MusicListItem, TitleCasePipe, UpperCasePipe, SlicePipe, RouterLink, MatProgressBarModule],
   selector: 'app-music-list',
   styleUrl: './music-list.css',
   templateUrl: './music-list.html',

@@ -9,6 +9,7 @@
 <a routerLink="/music/saved">Saved Stations</a>
 
 @if (musicService.isLoading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
   <p>Loading Stations...</p>
 } @else if (musicService.error()) {
   <p class="error"> {{ musicService.error() }}</p>

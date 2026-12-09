@@ -1,14 +1,19 @@
 
-<div (click)="onItemClick()" style="cursor: pointer;">
+<mat-card (click)="onItemClick()" style="cursor: pointer;">
 
-<img [src]="item().img" 
-     alt="{{ item().name }} cover" 
-     width="120"
-     style="margin-bottom: 0.5rem; border-radius: 4px;">
-     
-<h2> {{ item().name | titlecase }}</h2>
+<img [src]="item().img" alt="{{ item().name }} cover" width="120" style="margin-bottom: 0.5rem; border-radius: 4px;">
+
+<mat-card-header>
+  <mat-card-title>{{ item().name | titlecase }}</mat-card-title>
+  <mat-card-subtitle>Category: {{ item().category | genreType | uppercase }}</mat-card-subtitle>
+</mat-card-header>
+
+<mat-chip-set>
+  <mat-chip>{{ item().category }}</mat-chip>
+</mat-chip-set>
+
+<mat-card-content>
 <p>Year: {{ item().year }}</p>
-<p>Category: {{ item().category | genreType | uppercase }}</p>
 <p>Released: {{ item().dateReleased }}</p>
 <footer>Current date: September 30th, 2026.</footer>
 
@@ -19,33 +24,22 @@
 }
 
 @switch (item().category) {
-    @case ("metal") {
-        <span>metal</span>
-    }
-
-     @case ("jazz") {
-        <span>jazz</span>
-    }
-
-    @case ("rock") {
-        <span>rock</span>
-    }
-
-    @case ("pop") {
-        <span>pop</span>
-    }
-
-@default {
-    <span>Unknown</span>
-    }
+        @case ("metal") {<span>metal</span>}
+        @case ("jazz") {<span>jazz</span>}
+        @case ("rock") {<span>rock</span>}
+        @case ("pop") {<span>pop</span>}
+        @default {<span>Unknown</span>}
 
 }
-<a [routerLink]="['/music', item().id]"> View Details</a>
-<a [routerLink]="['/music/edit', item().id]">Edit</a>
+</mat-card-content>
 
-<button type="button"
-appAppConfirm="Are you sure you want to delete this item?"
- (confirmed)="onDelete()">
- Delete
+<mat-card-actions>
+    <a matButton="outlined" [routerLink]="['/music', item().id]">View Details</a>
+<button 
+matIconButton aria-label="Delete station"
+        appAppConfirm="Are you sure you want to delete this item?"
+        (confirmed)="onDelete()">
+  <mat-icon>delete</mat-icon>
 </button>
-</div>
+  </mat-card-actions>
+</mat-card>

@@ -97,3 +97,10 @@ Only the ID of the station and the preference are stored
 
 the one thing that must never be stored is the full station data. The reason for this is because every time the project is started it fetches a fresh version of it, making the saved one possibly out of date in a short amount of time, and can become stale data.
 
+## Five material changes:
+
+mat-card -> Music list items
+mat-toolbar -> App header
+mat-icon -> Delete button on list items
+mat-chip -> category on each card
+mat-progress-bar -> loading state on list page
