@@ -6,7 +6,7 @@
 <button (click)="savedService.toggleTheme()">
   {{ savedService.theme() === 'light' ? 'dark mode' : 'light mode' }}
 </button>
-<a routerLink="/music/saved">Saved Stations</a>
+<!-- <a routerLink="/music/saved">Saved Stations</a> -->
 
 @if (musicService.isLoading()) {
   <mat-progress-bar mode="indeterminate"></mat-progress-bar>
@@ -14,11 +14,18 @@
 } @else if (musicService.error()) {
   <p class="error"> {{ musicService.error() }}</p>
 } @else {
-  @for (item of musicService.music(); track item.id) {
-  <app-music-list-item 
-  [item]="item"
-  [highlightColor]="'#8B008B'" />
-}@empty {
-  <p>No music entries found.</p>
+@for (item of pagedMusic(); track item.id) {
+  <app-music-list-item
+    [item]="item"
+    [highlightColor]="'#8B008B'" />
 }
+
+<mat-paginator
+  [length]="musicService.music().length"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 25]"
+  (page)="onPage($event)"
+  aria-label="Select page of stations">
+</mat-paginator>
 }

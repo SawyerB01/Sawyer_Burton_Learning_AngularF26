@@ -7,11 +7,12 @@ import { LoadingService } from './services/loading';
 import { ErrorService } from './services/error';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 
 
 
 @Component({
-  imports: [RouterOutlet, MusicList, MatToolbarModule, MatButtonModule],
+  imports: [RouterOutlet, MusicList, MatToolbarModule, MatButtonModule, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
