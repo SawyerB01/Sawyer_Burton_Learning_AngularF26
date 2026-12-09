@@ -5,6 +5,10 @@ import { Music } from '../services/music';
 import { musicGlossary } from '../../models/File_01';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 import { validate } from '@angular/forms/signals';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 
 export function noWhiteSpaceValidator(control: AbstractControl): ValidationErrors | null {
@@ -29,7 +33,12 @@ export function yearNotInFuture(group: AbstractControl): ValidationErrors | null
 @Component({
   selector: 'app-music-form',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,
+  MatFormFieldModule,
+  MatInputModule,
+  MatSelectModule,
+  MatButtonModule
+  ],
   templateUrl: './music-form.html',
   styleUrl: './music-form.css'
 })
