@@ -73,3 +73,18 @@ body {
   margin-top: 10px;
   border-radius: 6px;
 }
+
+mat-toolbar {
+  margin-bottom: 70px !important;
+  min-height: 10px;
+}
+
+mat-sidenav-content {
+  padding-top: 20px !important;
+  
+}
+
+mat-sidenav-content > p:first-of-type,
+mat-sidenav-content > div:first-of-type {
+  margin-top: 16px !important;
+}

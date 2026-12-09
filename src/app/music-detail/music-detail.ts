@@ -13,7 +13,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   standalone: true,
   imports: [RouterLink,
     Highlights,
-    MatSnackBar
   ],
   templateUrl: './music-detail.html',
   styleUrl: './music-detail.css'

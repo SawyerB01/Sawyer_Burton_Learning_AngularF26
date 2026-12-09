@@ -14,3 +14,16 @@
 body {
     color-scheme: pink;
 }
+mat-sidenav-container {
+    height: 100vh;
+}
+mat-toolbar {
+  margin-bottom: 24px;  
+  position: relative;
+  z-index: 2;
+}
+
+mat-sidenav-content > *:not(mat-toolbar) {
+  position: relative;
+  z-index: 1;
+}
