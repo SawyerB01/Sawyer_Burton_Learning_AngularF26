@@ -90,3 +90,10 @@ chunk-SZTQ4KNK.js   | music-detail  |   1.14 kB |               564 bytes
 The main changes between before and after was the fat of adding in a different way to display information, and not keeping it on a constant string of being activated it would pile it more. With lazi loading in use, it's taking up more space while keeping apps and items in reserve for when the user scrolls into their field or when something of their service is needed within the users request on the app.
 
 (Not 100% sure if that's right but that's how I understood it, please correct me if im wrong at a later date. also, on another note I wasn't aware of this but you could have literal stars in your code?? thats so cool?? ★☆ I was messing around with pipes and stumbled upon these and I thought it was really cool and a little cute.)
+
+## LocalStorage
+I stored the list of saved station IDs and a theme preference (light/dark) in localStorage so both can survive a page refresh.
+Only the ID of the station and the preference are stored
+
+the one thing that must never be stored is the full station data. The reason for this is because every time the project is started it fetches a fresh version of it, making the saved one possibly out of date in a short amount of time, and can become stale data.
+
